@@ -39,6 +39,8 @@ history, tool calls and streaming stay under DSH's control.
 
 ## Models
 
+**5 built-in models** (reverse-engineered snapshot, order = picker order):
+
 | modelID | Name | Context | Output | Image | Credit |
 |---|---|---|---|---|---|
 | `chat-pro` | Smart | 400K | 65536 | ✅ | x0.6 |
@@ -46,6 +48,16 @@ history, tool calls and streaming stay under DSH's control.
 | `chat-flash` | Fast | 400K | 65536 | ✅ | x0.2 |
 | `chat-lite` | Lite | 100K | 65536 | ❌ | x0.5 |
 | `chat-nano` | Nano | 100K | 65536 | ❌ | x0.1 |
+
+**Dynamic catalog**: once signed in, the desktop app caches the server-pushed
+**full catalog** (including frontier/trial models such as Kimi and Qwen) at
+`users/<scope>/model-catalog.json`. The plugin reads it at boot and merges it
+with the built-ins — catalog extras appear in the picker automatically
+(appended after the built-ins, marked "桌面端新增" in the settings card).
+A missing or unparsable catalog silently falls back to the built-ins; the
+chat path is unaffected either way. The doctor's "模型目录" line reports the
+merge result. Catalog models are conservatively declared image-less until
+proven otherwise (the catalog's own vision flags have been wrong in practice).
 
 ## Requirements
 

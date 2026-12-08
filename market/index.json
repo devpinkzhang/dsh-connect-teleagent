@@ -34,14 +34,14 @@
         "zh": "TeleAgent 模型"
       },
       "description": {
-        "en": "Connect DeepSeek Harness to the TeleAgent desktop app's models through its own Go kernel; keeps DSH's tools, multi-turn and streaming.",
-        "zh": "经 TeleAgent 自己的 Go 内核把桌面端 5 个模型接进 DSH，保留 DSH 的工具、多轮与流式。"
+        "en": "Connect DeepSeek Harness to every TeleAgent desktop model (5 built-ins plus catalog extras like Kimi/Qwen) through its own Go kernel; keeps DSH's tools, multi-turn and streaming.",
+        "zh": "经 TeleAgent 自己的 Go 内核把桌面端全部模型（内置 5 个 + 目录新增的尝鲜模型）接进 DSH，保留 DSH 的工具、多轮与流式。"
       },
       "icon": "../icon.png",
       "author": "anbulang",
-      "homepage": "https://github.com/anbulang/dsh-connect-teleagent",
+      "homepage": "https://github.com/devpinkzhang/dsh-connect-teleagent",
       "repository": {
-        "url": "https://github.com/anbulang/dsh-connect-teleagent"
+        "url": "https://github.com/devpinkzhang/dsh-connect-teleagent"
       },
       "metadata": {
         "category": "models",
@@ -59,11 +59,23 @@
       },
       "versions": [
         {
+          "version": "0.15.0",
+          "publishTimestamp": 1799452800,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/devpinkzhang/dsh-connect-teleagent",
+            "commit": "6514111a486439985f3236261aef94be9a590de4"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.1 <0.3.0-0"
+          }
+        },
+        {
           "version": "0.14.1",
           "publishTimestamp": 1794379600,
           "source": {
             "type": "git",
-            "url": "https://github.com/anbulang/dsh-connect-teleagent",
+            "url": "https://github.com/devpinkzhang/dsh-connect-teleagent",
             "commit": "fda69275629af72ce7509f87e672932b58e2c8a5"
           },
           "engines": {

@@ -24,8 +24,13 @@
 | `chat-pro` | 智能 | 400K | 65536 | x0.6 |
 | `chat-flagship` | 旗舰 | 400K | 65536 | x1.0 |
 | `chat-flash` | 极速 | 400K | 65536 | x0.2 |
-| `chat-lite` | 轻量 | 100K | 16384 | — |
-| `chat-nano` | 轻速 | 100K | 16384 | — |
+| `chat-lite` | 轻量 | 100K | 65536 | x0.5 |
+| `chat-nano` | 轻速 | 100K | 65536 | x0.1 |
+
+上表是**内置快照**（逆向时点的 5 个模型）。桌面端登录后服务端下发的完整目录
+（含尝鲜模型）缓存在 `users/<scope>/model-catalog.json`，插件启动时读取并合并：
+目录新增模型追加在内置之后，limits 取目录真实值，name/vision 取保守值。
+目录缺失/解析失败时回退上表。详见 `lib/catalog.js`。
 
 上游：`https://agent.teleai.com.cn/superCowork/sapi/api/v1`（apiKey 由本机配置提供：环境变量 `TELEAGENT_API_KEY` 或 `local.secrets.json`；仓库不提交真实值。头 `X-Route-Target: ops-gateway`，`useSuperAgentAuth: true`）
 
@@ -122,7 +127,7 @@ X-SA 签名 HTTP  →  kernel :8080  →  上游 TeleAgent 网关
 
 要点：
 1. plugin 启动时读取/解密 token，随机生成 sessionKey，spawn kernel，等待 ready；
-2. 注册 provider `teleagent`，5 个模型（名称内嵌倍率，如 `智能 · x0.6`）；
+2. 注册 provider `teleagent`，模型清单 = 内置 5 个 + 桌面端目录合并（名称内嵌倍率，如 `智能 · x0.6`）；
 3. 每个 DSH 请求 → `POST /session`（可复用会话）+ `POST /session/:id/message`，把 `parts` 映射为文本/工具调用；
 4. 卡片：登录状态、账号昵称、kernel 健康度、模型开关（对应 `dsh-connect-workbuddy` 的 SettingsSection）；
 5. kernel 退出自动重启；DSH 关闭时 SIGTERM 清理。
