@@ -6,6 +6,29 @@
 
 ---
 
+## Unreleased — 动态模型目录：接入桌面端全部模型（含尝鲜模型）
+
+**动机**（对应 issue #25）：模型清单此前硬编码在 `lib/models.js` 的 5 个 NewApi
+模型，桌面端登录后服务端下发的完整目录（含 Kimi / 千问等尝鲜模型）虽然已缓存在
+`users/<scope>/model-catalog.json`，但插件从不读它 —— 新模型永远进不了选择器。
+
+**本版改动**
+- 新增 `lib/catalog.js`：读目录文件（兼容数组 / `{models:[...]}` / `{data:[...]}` 多种
+  形状）→ 归一化 → 与内置清单合并。合并规则：内置 5 个保持原顺序在前，目录新增追加
+  在后；limits 以目录真实值为准；`vision` 保持保守（目录声明曾实测不可信，新增模型
+  没有实测数据，按不支持图片处理，避免上游 400）。
+- `lib/index.js`：`buildModels` / `enabledIds` / adapter 门面 / 状态卡片全部改读合并
+  清单；目录在 boot 时读取，凭据指纹变化（换账号/重新登录）或目录文件本身
+  被重写（桌面端同步新模型，多一次 stat 判定）时自动重读。
+- `lib/shim.js`：`/v1/models` 与 chat 校验改读实时清单，目录内模型（含尝鲜）正常放行。
+- `lib/kernel.js`：kernel 传输的 models 映射并入目录模型，否则内核会以
+  「provider 没有这个模型」拒绝目录模型。
+- `lib/doctor.js`：模型目录检查如实报告「目录 N 个、合并后 M 个、新增哪些」。
+- 新增 `test/catalog.test.js`（12 项）：归一化、多种目录形状、合并规则、shim 放行。
+
+**升级方法**：用本目录覆盖 `~/.dsh/profiles/desktop/node_modules/dsh-connect-teleagent/`，
+完全退出并重启 DSH。桌面端需保持登录（目录会自动同步）。
+
 ## 0.14.1 — 2026-11-11
 
 ### 回滚：恢复包名 `dsh-connect-teleagent`
