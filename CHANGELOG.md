@@ -6,6 +6,24 @@
 
 ---
 
+## Unreleased — 0.16.0：模型清单三源合并（尽量全部来自 TeleAgent）
+
+**动机**：0.15.0 只合并了 model-catalog.json，但账号自己的配置
+（`TeleAgent.jsonc` 的 `provider.NewApi.models`）才是客户端真正在用的清单——
+chat-lite/chat-nano 等模型只在它里面，目录里没有。清单应当**尽量全部来自
+TeleAgent**，内置 5 个降级为元数据来源与兜底。
+
+**本版改动**
+- `lib/catalog.js`：`mergeModels` 改为三源合并（内置 → 账号配置 → 目录），
+  新增 `loadAccountModels`（读 TeleAgent.jsonc，剥注释后解析）、
+  `loadCatalogEntries`、`loadAllModels` 统一入口
+- `lib/kernel.js`：内核 models 映射改用同一三源结果（与插件清单严格同源）
+- `lib/index.js` / `lib/doctor.js`：接线到 `loadAllModels`；doctor 如实报告
+  「TeleAgent N 个模型（合并后 M 个，新增：…）」
+- 实测：本机合并后 9 个模型（内置 5 + kimi-k3.1-pro-a / qwen4-max /
+  tele-safety-answer / xing4.1-preview），chat-lite（账号独有）与
+  xing4.1-preview（目录独有）均实测可对话
+
 ## Unreleased — 0.15.0：动态模型目录 + 设置页来源标记 + 文档同步
 
 **动机**（对应 issue #25）：模型清单此前硬编码在 `lib/models.js` 的 5 个 NewApi

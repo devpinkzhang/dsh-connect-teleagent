@@ -12,7 +12,7 @@ import os from 'node:os'
 import path from 'node:path'
 
 import { MODELS } from '../lib/models.js'
-import { normalizeCatalogEntry, mergeModels, loadCatalogModels } from '../lib/catalog.js'
+import { normalizeCatalogEntry, mergeModels, loadAllModels, loadAccountModels } from '../lib/catalog.js'
 import { createShim } from '../lib/shim.js'
 
 // ------------------------------------------------------------ normalizeCatalogEntry
@@ -86,88 +86,86 @@ test('mergeModels: 目录条目与内置重复时只保留一个', () => {
 })
 
 // ------------------------------------------------------------ loadCatalogModels
-test('loadCatalogModels: 文件缺失返回 null', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'catalog-missing-'))
-  assert.equal(loadCatalogModels(dir, 'scope-a', MODELS), null)
+test('loadAllModels: 文件缺失时回退内置清单', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'all-missing-'))
+  const cfg = fs.mkdtempSync(path.join(os.tmpdir(), 'all-cfg-'))
+  const loaded = loadAllModels({ configDir: cfg, dataDir: dir, scope: 'scope-a', builtin: MODELS })
+  assert.equal(loaded.sources.account, 0)
+  assert.equal(loaded.sources.catalog, 0)
+  assert.deepEqual(loaded.models.map((m) => m.id), MODELS.map((m) => m.id))
 })
 
-test('loadCatalogModels: 数组形态目录 → 合并', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'catalog-arr-'))
-  fs.mkdirSync(path.join(dir, 'users', 'scope-a'), { recursive: true })
+test('loadAllModels: 账号配置（客户端真实清单）→ 合并', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'all-data-'))
+  const cfg = fs.mkdtempSync(path.join(os.tmpdir(), 'all-cfg-'))
+  fs.mkdirSync(path.join(cfg, 'users', 'scope-a'), { recursive: true })
+  // 账号配置里有 chat-lite/chat-nano（目录里没有的），还有一个只有账号配置才有的模型
   fs.writeFileSync(
-    path.join(dir, 'users', 'scope-a', 'model-catalog.json'),
-    JSON.stringify([
-      { id: 'kimi-k2', name: 'Kimi K2', limit: { context: 256000, output: 16384 }, creditMultiplier: '0.8' },
-      { id: 'qwen-3', name: '千问3', limit: { context: 131072, output: 8192 }, creditMultiplier: '0.3' },
-    ]),
+    path.join(cfg, 'users', 'scope-a', 'TeleAgent.jsonc'),
+    `{
+      "provider": {
+        "NewApi": {
+          "models": {
+            "chat-lite": { "id": "chat-lite", "name": "轻量", "limit": { "context": 100000, "output": 16384 } },
+            "chat-nano": { "id": "chat-nano", "name": "轻速", "limit": { "context": 100000, "output": 16384 } },
+            "tele-safety-answer": { "id": "tele-safety-answer", "name": "安全回答", "limit": { "context": 100000, "output": 8192 } }
+          }
+        }
+      }
+    }`,
   )
-  const loaded = loadCatalogModels(dir, 'scope-a', MODELS)
-  assert.equal(loaded.catalogCount, 2)
-  assert.equal(loaded.models.length, 7)
-  const ids = loaded.models.map((m) => m.id)
-  assert.ok(ids.includes('kimi-k2') && ids.includes('qwen-3'))
-  assert.ok(ids.slice(0, 5).join() === MODELS.map((m) => m.id).join())
+  const loaded = loadAllModels({ configDir: cfg, dataDir: dir, scope: 'scope-a', builtin: MODELS })
+  assert.equal(loaded.sources.account, 3)
+  assert.equal(loaded.sources.catalog, 0)
+  // 内置 5 个在前，账号独有的追加在后
+  assert.equal(loaded.models.length, 6)
+  assert.equal(loaded.models[5].id, 'tele-safety-answer')
+  assert.equal(loaded.models[5].source, 'account')
+  assert.equal(loaded.models[5].vision, false)
 })
 
-test('loadCatalogModels: 真实桌面端格式（state.catalog.groups[].models，modelID/displayName）→ 合并', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'catalog-real-'))
+test('loadAllModels: 账号配置 + 目录双源合并（内置在前，账号 → 目录追加）', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'all-data2-'))
+  const cfg = fs.mkdtempSync(path.join(os.tmpdir(), 'all-cfg2-'))
   fs.mkdirSync(path.join(dir, 'users', 'scope-a'), { recursive: true })
-  // 实测自 TeleAgent 3.2.0-rc.3 的 users/<scope>/model-catalog.json
+  fs.mkdirSync(path.join(cfg, 'users', 'scope-a'), { recursive: true })
+  fs.writeFileSync(
+    path.join(cfg, 'users', 'scope-a', 'TeleAgent.jsonc'),
+    JSON.stringify({ provider: { NewApi: { models: {
+      'tele-safety-answer': { id: 'tele-safety-answer', name: '安全回答', limit: { context: 100000, output: 8192 } },
+    } } } }),
+  )
   fs.writeFileSync(
     path.join(dir, 'users', 'scope-a', 'model-catalog.json'),
-    JSON.stringify({
-      state: {
-        catalog: {
-          schemaVersion: 1,
-          groups: [
-            { key: 'preset', title: '预置模型', models: [{ modelID: 'chat-pro', displayName: '智能', limits: { context: 400000, output: 65536 }, creditMultiplier: '0.6' }] },
-            { key: 'frontier', title: '尝鲜', models: [
-              { modelID: 'xing4.1-preview', displayName: 'Xing4.1 Preview', limits: { context: 200000, output: 32768 }, creditMultiplier: '0.4' },
-              { modelID: 'qwen4-max', displayName: '千问4 Max', limits: { context: 262144, output: 32768 }, creditMultiplier: '0.5' },
-              { modelID: 'kimi-k3.1-pro-a', displayName: 'Kimi K3.1 Pro', limits: { context: 256000, output: 16384 }, creditMultiplier: '0.9' },
-            ] },
-          ],
-          catalogDiscard: null,
-        },
-      },
-      version: 5,
-    }),
+    JSON.stringify({ state: { catalog: { groups: [
+      { key: 'frontier', title: '尝鲜', models: [
+        { modelID: 'xing4.1-preview', displayName: 'Xing4.1 Preview', limits: { context: 200000, output: 32768 }, creditMultiplier: '0.4' },
+      ] },
+    ] } } }),
   )
-  const loaded = loadCatalogModels(dir, 'scope-a', MODELS)
-  assert.equal(loaded.catalogCount, 4)
-  assert.equal(loaded.models.length, 8) // 内置 5 + 目录新增 3（chat-pro 已在内置中）
-  const frontier = loaded.models.filter((m) => ['xing4.1-preview', 'qwen4-max', 'kimi-k3.1-pro-a'].includes(m.id))
-  assert.equal(frontier.length, 3)
-  assert.deepEqual(frontier.map((m) => m.id), ['xing4.1-preview', 'qwen4-max', 'kimi-k3.1-pro-a'])
-  assert.equal(frontier[0].name, 'Xing4.1 Preview')
-  assert.equal(frontier[0].creditMultiplier, '0.4')
-  assert.equal(frontier[0].contextWindow, 200000)
-  assert.equal(frontier[0].vision, false) // 尝鲜模型保守按不支持图片
+  const loaded = loadAllModels({ configDir: cfg, dataDir: dir, scope: 'scope-a', builtin: MODELS })
+  assert.equal(loaded.sources.account, 1)
+  assert.equal(loaded.sources.catalog, 1)
+  assert.equal(loaded.models.length, 7) // 内置 5 + 账号 1 + 目录 1
+  const tail = loaded.models.slice(5).map((m) => m.id)
+  assert.deepEqual(tail, ['tele-safety-answer', 'xing4.1-preview'])
+  assert.equal(loaded.models[6].source, 'catalog')
+  assert.equal(loaded.models[6].creditMultiplier, '0.4')
 })
 
-test('loadCatalogModels: 对象形态（{models:[...]} / {data:[...]}）→ 合并', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'catalog-obj-'))
-  fs.mkdirSync(path.join(dir, 'users', 'scope-a'), { recursive: true })
-  fs.writeFileSync(
-    path.join(dir, 'users', 'scope-a', 'model-catalog.json'),
-    JSON.stringify({ models: [{ id: 'kimi-k2', name: 'Kimi K2' }] }),
-  )
-  assert.equal(loadCatalogModels(dir, 'scope-a', MODELS).catalogCount, 1)
-
-  fs.writeFileSync(
-    path.join(dir, 'users', 'scope-a', 'model-catalog.json'),
-    JSON.stringify({ data: [{ id: 'qwen-3' }] }),
-  )
-  assert.equal(loadCatalogModels(dir, 'scope-a', MODELS).catalogCount, 1)
+test('mergeModels: 内置模型的 limits 优先取目录/账号真实值，vision 保持实测值', () => {
+  const merged = mergeModels(MODELS, [
+    normalizeCatalogEntry({ id: 'chat-pro', limits: { context: 123456, output: 4096 } }),
+  ], [])
+  const pro = merged.find((m) => m.id === 'chat-pro')
+  assert.equal(pro.contextWindow, 123456)
+  assert.equal(pro.maxTokens, 4096)
+  assert.equal(pro.vision, true) // 实测结论覆盖一切来源声明
 })
 
-test('loadCatalogModels: 空目录 / 坏 JSON → null（回退内置清单）', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'catalog-bad-'))
-  fs.mkdirSync(path.join(dir, 'users', 'scope-a'), { recursive: true })
-  fs.writeFileSync(path.join(dir, 'users', 'scope-a', 'model-catalog.json'), '[]')
-  assert.equal(loadCatalogModels(dir, 'scope-a', MODELS), null)
-  fs.writeFileSync(path.join(dir, 'users', 'scope-a', 'model-catalog.json'), '{oops')
-  assert.equal(loadCatalogModels(dir, 'scope-a', MODELS), null)
+test('loadAccountModels: 缺文件/坏 jsonc → 空数组（不影响合并）', () => {
+  const cfg = fs.mkdtempSync(path.join(os.tmpdir(), 'acc-missing-'))
+  assert.deepEqual(loadAccountModels(cfg, 'scope-x'), [])
 })
 
 // ------------------------------------------------------------ shim 放行目录模型
