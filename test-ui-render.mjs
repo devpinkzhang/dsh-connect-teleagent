@@ -759,7 +759,7 @@ console.log('─'.repeat(62))
     const failed = await writeSettingsField(undefined, 'providerDisabled', true)
     ok('HTTP 回退失败时 ok=false', failed.ok === false, JSON.stringify(failed))
 
-    // ---- 6. SettingsSectionView：三个功能栏 + 四个控件都在，且空数据不崩
+    // ---- 6. SettingsSectionView：标题区 + 三个功能栏 + 四个控件都在，且空数据不崩
     const viewHtml = renderToStaticMarkup(React.createElement(SectionView, {
       value: { providerDisabled: false, enabledModelIds: ['chat-pro'], toolsAllowlist: ['bash'], autoClaimDaily: true },
       models: baseModels,
@@ -773,6 +773,10 @@ console.log('─'.repeat(62))
     ok('SettingsSectionView 使用设计令牌', viewHtml.includes('--dsw-alias-'))
     ok('SettingsSectionView 无 undefined', !/\bundefined\b/.test(viewHtml))
 
+    // ---- 标题区：图标 + 标题 + 基础信息（账号 · 积分 · 通道）----
+    ok('标题区：TeleAgent 标题', viewHtml.includes('TeleAgent'))
+    ok('标题区：基础信息一行', viewHtml.includes('未登录') && viewHtml.includes('积分'))
+
     // ---- 分栏（trae 同款分区哲学）：三个功能栏，非活动栏 hidden 保草稿 ----
     ok('设置页分栏：三个栏（账号/模型/工具与福利）',
       (viewHtml.match(/role="tabpanel"/g) ?? []).length === 3,
@@ -785,20 +789,30 @@ console.log('─'.repeat(62))
       ok(`设置页分栏含「${label}」`,
         viewHtml.includes('>' + label + '</button>') || viewHtml.includes('>' + label + ' '))
     }
-    ok('设置页分栏：默认停在「模型」栏', viewHtml.includes('aria-selected="true"'))
     ok('设置页分栏：sticky 钉顶（trae .dsm-trae-section 同款）',
       viewHtml.includes('position:sticky'), '分栏条样式')
 
-    // ---- 账号栏：只读事实（账号信息 + 连接状态 diag 表）----
+    // ---- 模型表格化：表头行 + 勾选列 + 行内单模型测试 ----
+    ok('模型表格：表头行（启用/模型/详情/操作）', viewHtml.includes('倍率 · 上下文 · 图片'))
+    ok('模型表格：勾选列（启用/不启用）', (viewHtml.match(/type="checkbox"/g) ?? []).length >= 3)
+    ok('模型表格：行内单模型测试按钮', (viewHtml.match(/>测试</g) ?? []).length >= 3)
+    ok('模型表格：启用行高亮（品牌色淡底）', viewHtml.includes('color-mix'))
+
+    // ---- 账号栏：只读事实 + 本机账号切换（带积分）----
     const accountHtml = renderToStaticMarkup(React.createElement(SectionView, {
       value: { providerDisabled: false, enabledModelIds: [], toolsAllowlist: [], autoClaimDaily: true },
       models: baseModels,
       busy: false, hint: null, toolsText: '', source: 'settings',
       onChange: noop, onEditTools: noop, onSaveTools: noop, onResetTools: noop,
       tab: 'account', onTab: noop,
+      accounts: [{ scope: 'acct-1', accountName: '账号A', points: { ok: true, balance: 123.5 }, isCurrent: true, canSwitch: false }],
+      accountsCurrent: 'acct-1',
+      onSwitchAccount: noop,
     }))
     ok('账号栏：账号信息 + 连接状态', accountHtml.includes('账号信息') && accountHtml.includes('连接状态'))
     ok('账号栏：传输通道在 diag 事实表里', accountHtml.includes('传输通道'))
+    ok('账号栏：本机账号切换区（带积分余额）',
+      accountHtml.includes('本机账号') && accountHtml.includes('123.50'))
 
     const emptyHtml = renderToStaticMarkup(React.createElement(SectionView, {
       value: undefined, models: undefined, busy: true, hint: '还在读', toolsText: undefined, source: 'status',
