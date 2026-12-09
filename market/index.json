@@ -38,7 +38,7 @@
         "zh": "经 TeleAgent 自己的 Go 内核把桌面端全部模型（内置 5 个 + 目录新增的尝鲜模型）接进 DSH，保留 DSH 的工具、多轮与流式。"
       },
       "icon": "../icon.png",
-      "author": "anbulang",
+      "author": "devpinkzhang",
       "homepage": "https://github.com/devpinkzhang/dsh-connect-teleagent",
       "repository": {
         "url": "https://github.com/devpinkzhang/dsh-connect-teleagent"

@@ -75,14 +75,14 @@
     "test:mcp": "node test-kernel-mcp.mjs"
   },
   "displayName": "TeleAgent 模型",
-  "author": "anbulang",
+  "author": "devpinkzhang",
   "icon": "./icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/anbulang/dsh-connect-teleagent"
+    "url": "https://github.com/devpinkzhang/dsh-connect-teleagent"
   },
-  "homepage": "https://github.com/anbulang/dsh-connect-teleagent",
+  "homepage": "https://github.com/devpinkzhang/dsh-connect-teleagent",
   "bugs": {
-    "url": "https://github.com/anbulang/dsh-connect-teleagent/issues"
+    "url": "https://github.com/devpinkzhang/dsh-connect-teleagent/issues"
   }
 }

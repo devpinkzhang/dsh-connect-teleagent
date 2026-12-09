@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://github.com/anbulang/dsh-connect-teleagent/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/anbulang/dsh-connect-teleagent?label=release&color=2ea44f"></a>
-  <a href="https://github.com/anbulang/dsh-connect-teleagent/blob/main/package.json"><img alt="version" src="https://img.shields.io/badge/version-0.14.1-blue"></a>
+  <a href="https://github.com/devpinkzhang/dsh-connect-teleagent/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/devpinkzhang/dsh-connect-teleagent?label=release&color=2ea44f"></a>
+  <a href="https://github.com/devpinkzhang/dsh-connect-teleagent/blob/main/package.json"><img alt="version" src="https://img.shields.io/badge/version-0.15.0-blue"></a>
   <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-purple"></a>
-  <a href="https://github.com/anbulang/dsh-connect-teleagent"><img alt="platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey"></a>
-  <a href="https://github.com/anbulang/dsh-connect-teleagent"><img alt="dsh" src="https://img.shields.io/badge/DSH-0.2.1--rc.1%2B-orange"></a>
-  <a href="https://github.com/anbulang/dsh-connect-teleagent"><img alt="index" src="https://img.shields.io/badge/index-format--1-blueviolet"></a>
-  <a href="https://github.com/anbulang/dsh-connect-teleagent"><img alt="tests" src="https://img.shields.io/badge/tests-402%20passing-brightgreen"></a>
-  <a href="https://github.com/anbulang/dsh-connect-teleagent/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/anbulang/dsh-connect-teleagent?style=social"></a>
+  <a href="https://github.com/devpinkzhang/dsh-connect-teleagent"><img alt="platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey"></a>
+  <a href="https://github.com/devpinkzhang/dsh-connect-teleagent"><img alt="dsh" src="https://img.shields.io/badge/DSH-0.2.1--rc.1%2B-orange"></a>
+  <a href="https://github.com/devpinkzhang/dsh-connect-teleagent"><img alt="index" src="https://img.shields.io/badge/index-format--1-blueviolet"></a>
+  <a href="https://github.com/devpinkzhang/dsh-connect-teleagent"><img alt="tests" src="https://img.shields.io/badge/tests-402%20passing-brightgreen"></a>
+  <a href="https://github.com/devpinkzhang/dsh-connect-teleagent/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/devpinkzhang/dsh-connect-teleagent?style=social"></a>
 </p>
 
 <h1 align="center">dsh-connect-teleagent</h1>
@@ -81,7 +81,7 @@ On Windows, TeleAgent locks its points cookie database while running. After sign
 2. Open **Discover** → **Add index source**:
 
    ```text
-   https://raw.githubusercontent.com/anbulang/dsh-connect-teleagent/main/market/index.json
+   https://raw.githubusercontent.com/devpinkzhang/dsh-connect-teleagent/main/market/index.json
    ```
 
 3. Pick **dsh-connect-teleagent**, install and restart DSH
@@ -89,13 +89,13 @@ On Windows, TeleAgent locks its points cookie database while running. After sign
 ### B. Package manager
 
 ```bash
-dsh plugin --profile web add github:anbulang/dsh-connect-teleagent
+dsh plugin --profile web add github:devpinkzhang/dsh-connect-teleagent
 ```
 
 ### C. Release tarball
 
 Download `dsh-connect-teleagent-<version>.tgz` from
-[Releases](https://github.com/anbulang/dsh-connect-teleagent/releases/latest) (the archive holds
+[Releases](https://github.com/devpinkzhang/dsh-connect-teleagent/releases/latest) (the archive holds
 the plugin only — it does **not** ship `scripts/`) and unpack it into
 `~/.dsh/plugins/dsh-connect-teleagent/`. On macOS you can also use the bundled scripts:
 
