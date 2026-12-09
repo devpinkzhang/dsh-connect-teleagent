@@ -773,9 +773,9 @@ console.log('─'.repeat(62))
     ok('SettingsSectionView 使用设计令牌', viewHtml.includes('--dsw-alias-'))
     ok('SettingsSectionView 无 undefined', !/\bundefined\b/.test(viewHtml))
 
-    // ---- 标题区：图标 + 标题 + 基础信息（账号 · 积分 · 通道）----
+    // ---- 标题区：图标 + 标题 + 项目简介（不是运行时状态）----
     ok('标题区：TeleAgent 标题', viewHtml.includes('TeleAgent'))
-    ok('标题区：基础信息一行', viewHtml.includes('未登录') && viewHtml.includes('积分'))
+    ok('标题区：项目简介（登录态 · 直连上游）', viewHtml.includes('复用本机 TeleAgent 登录态'))
 
     // ---- 分栏（trae 同款分区哲学）：三个功能栏，非活动栏 hidden 保草稿 ----
     ok('设置页分栏：三个栏（账号/模型/工具与福利）',
@@ -784,11 +784,9 @@ console.log('─'.repeat(62))
     ok('设置页分栏：非活动栏 hidden（切走不丢草稿）',
       (viewHtml.match(/hidden=""/g) ?? []).length === 2,
       String((viewHtml.match(/hidden=""/g) ?? []).length))
-    for (const label of ['账号', '模型', '工具与福利']) {
-      // 「模型」栏带计数徽章（3/3），其余两栏是纯标签
-      ok(`设置页分栏含「${label}」`,
-        viewHtml.includes('>' + label + '</button>') || viewHtml.includes('>' + label + ' '))
-    }
+    ok('设置页分栏含「账号」', viewHtml.includes('>账号</button>'))
+    ok('设置页分栏含「模型」', viewHtml.includes('>模型</button>'))
+    ok('设置页分栏含「工具与福利」', viewHtml.includes('>工具与福利</button>'))
     ok('设置页分栏：sticky 钉顶（trae .dsm-trae-section 同款）',
       viewHtml.includes('position:sticky'), '分栏条样式')
 
@@ -805,14 +803,26 @@ console.log('─'.repeat(62))
       busy: false, hint: null, toolsText: '', source: 'settings',
       onChange: noop, onEditTools: noop, onSaveTools: noop, onResetTools: noop,
       tab: 'account', onTab: noop,
-      accounts: [{ scope: 'acct-1', accountName: '账号A', points: { ok: true, balance: 123.5 }, isCurrent: true, canSwitch: false }],
+      accounts: [
+        { scope: 'acct-1', accountName: '账号A', points: { ok: true, balance: 123.5 }, isCurrent: true, canSwitch: false },
+        { scope: 'acct-2', accountName: '账号B', points: { ok: true, balance: 88.0 }, isCurrent: false, canSwitch: true },
+      ],
       accountsCurrent: 'acct-1',
       onSwitchAccount: noop,
+      onDeleteAccount: noop,
+      onConfirmDelete: noop,
     }))
     ok('账号栏：账号信息 + 连接状态', accountHtml.includes('账号信息') && accountHtml.includes('连接状态'))
     ok('账号栏：传输通道在 diag 事实表里', accountHtml.includes('传输通道'))
     ok('账号栏：本机账号切换区（带积分余额）',
-      accountHtml.includes('本机账号') && accountHtml.includes('123.50'))
+      accountHtml.includes('本机账号') && accountHtml.includes('123.50') && accountHtml.includes('88.00'))
+    ok('账号栏：切换按钮可点（不做本地预禁用）',
+      accountHtml.includes('>切换</button>'))
+    ok('账号栏：删除按钮接上（二次确认）',
+      accountHtml.includes('>删除</button>'))
+
+    // ---- 按钮字号统一 11px（表格/分栏旁不突兀）----
+    ok('按钮字号 11px', viewHtml.includes('font-size:11px;'))
 
     const emptyHtml = renderToStaticMarkup(React.createElement(SectionView, {
       value: undefined, models: undefined, busy: true, hint: '还在读', toolsText: undefined, source: 'status',
