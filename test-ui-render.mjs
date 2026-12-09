@@ -759,12 +759,13 @@ console.log('─'.repeat(62))
     const failed = await writeSettingsField(undefined, 'providerDisabled', true)
     ok('HTTP 回退失败时 ok=false', failed.ok === false, JSON.stringify(failed))
 
-    // ---- 6. SettingsSectionView：四个控件都在，且空数据不崩
+    // ---- 6. SettingsSectionView：三个功能栏 + 四个控件都在，且空数据不崩
     const viewHtml = renderToStaticMarkup(React.createElement(SectionView, {
       value: { providerDisabled: false, enabledModelIds: ['chat-pro'], toolsAllowlist: ['bash'], autoClaimDaily: true },
       models: baseModels,
       busy: false, hint: null, toolsText: 'bash', source: 'settings',
       onChange: noop, onEditTools: noop, onSaveTools: noop, onResetTools: noop,
+      tab: 'models', onTab: noop,
     }))
     for (const text of ['接入 TeleAgent 模型', 'chat-pro', '工具白名单', '自动领取', '保存', '恢复全量']) {
       ok(`SettingsSectionView 含「${text}」`, viewHtml.includes(text))
@@ -772,8 +773,36 @@ console.log('─'.repeat(62))
     ok('SettingsSectionView 使用设计令牌', viewHtml.includes('--dsw-alias-'))
     ok('SettingsSectionView 无 undefined', !/\bundefined\b/.test(viewHtml))
 
+    // ---- 分栏（trae 同款分区哲学）：三个功能栏，非活动栏 hidden 保草稿 ----
+    ok('设置页分栏：三个栏（账号/模型/工具与福利）',
+      (viewHtml.match(/role="tabpanel"/g) ?? []).length === 3,
+      String((viewHtml.match(/role="tabpanel"/g) ?? []).length))
+    ok('设置页分栏：非活动栏 hidden（切走不丢草稿）',
+      (viewHtml.match(/hidden=""/g) ?? []).length === 2,
+      String((viewHtml.match(/hidden=""/g) ?? []).length))
+    for (const label of ['账号', '模型', '工具与福利']) {
+      // 「模型」栏带计数徽章（3/3），其余两栏是纯标签
+      ok(`设置页分栏含「${label}」`,
+        viewHtml.includes('>' + label + '</button>') || viewHtml.includes('>' + label + ' '))
+    }
+    ok('设置页分栏：默认停在「模型」栏', viewHtml.includes('aria-selected="true"'))
+    ok('设置页分栏：sticky 钉顶（trae .dsm-trae-section 同款）',
+      viewHtml.includes('position:sticky'), '分栏条样式')
+
+    // ---- 账号栏：只读事实（账号信息 + 连接状态 diag 表）----
+    const accountHtml = renderToStaticMarkup(React.createElement(SectionView, {
+      value: { providerDisabled: false, enabledModelIds: [], toolsAllowlist: [], autoClaimDaily: true },
+      models: baseModels,
+      busy: false, hint: null, toolsText: '', source: 'settings',
+      onChange: noop, onEditTools: noop, onSaveTools: noop, onResetTools: noop,
+      tab: 'account', onTab: noop,
+    }))
+    ok('账号栏：账号信息 + 连接状态', accountHtml.includes('账号信息') && accountHtml.includes('连接状态'))
+    ok('账号栏：传输通道在 diag 事实表里', accountHtml.includes('传输通道'))
+
     const emptyHtml = renderToStaticMarkup(React.createElement(SectionView, {
       value: undefined, models: undefined, busy: true, hint: '还在读', toolsText: undefined, source: 'status',
+      tab: 'models', onTab: noop,
     }))
     ok('SettingsSectionView 空数据不崩',
       emptyHtml.length > 0 && !/\bundefined\b/.test(emptyHtml), `${emptyHtml.length} 字节`)
