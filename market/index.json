@@ -64,7 +64,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/devpinkzhang/dsh-connect-teleagent",
-            "commit": "bd3c7e34959176041d2cf9132b959e1f72e6d0a3"
+            "commit": "833cbda9b2db5ace4227d7d6bf3037b9c06e861c"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.1 <0.3.0-0"
