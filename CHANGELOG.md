@@ -6,7 +6,20 @@
 
 ---
 
-## Unreleased — 0.16.0：模型清单三源合并（尽量全部来自 TeleAgent）
+## Unreleased — 0.17.0：排除内部专用模型
+
+**动机**：账号配置里混进的 `tele-safety-answer`（安全回答类内部模型，
+实测对任何普通问题一律 deflect「抱歉，我暂时无法回答这个问题」）不适合当
+对话模型出现在选择器里。
+
+**本版改动**
+- `lib/catalog.js`：新增 `EXCLUDED_MODEL_IDS` 排除名单（精确 id 与 `foo*`
+  通配），合并时过滤；只作用于从 TeleAgent 获取的模型，内置 5 个不受影响
+- `loadAllModels` 返回 `excluded` 清单；doctor 的「模型目录」一行如实报告
+  「已排除内部模型：…」
+- 测试 +2（排除语义、通配分支、被排除清单透传）
+
+## 0.16.0 — 2026-12-09：模型清单三源合并（尽量全部来自 TeleAgent）
 
 **动机**：0.15.0 只合并了 model-catalog.json，但账号自己的配置
 （`TeleAgent.jsonc` 的 `provider.NewApi.models`）才是客户端真正在用的清单——
@@ -24,7 +37,7 @@ TeleAgent**，内置 5 个降级为元数据来源与兜底。
   tele-safety-answer / xing4.1-preview），chat-lite（账号独有）与
   xing4.1-preview（目录独有）均实测可对话
 
-## Unreleased — 0.15.0：动态模型目录 + 设置页来源标记 + 文档同步
+## 0.15.0 — 2026-12-08：动态模型目录 + 设置页来源标记 + 文档同步
 
 **动机**（对应 issue #25）：模型清单此前硬编码在 `lib/models.js` 的 5 个 NewApi
 模型，桌面端登录后服务端下发的完整目录（含 Kimi / 千问等尝鲜模型）虽然已缓存在

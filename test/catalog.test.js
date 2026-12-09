@@ -117,11 +117,10 @@ test('loadAllModels: 账号配置（客户端真实清单）→ 合并', () => {
   const loaded = loadAllModels({ configDir: cfg, dataDir: dir, scope: 'scope-a', builtin: MODELS })
   assert.equal(loaded.sources.account, 3)
   assert.equal(loaded.sources.catalog, 0)
-  // 内置 5 个在前，账号独有的追加在后
-  assert.equal(loaded.models.length, 6)
-  assert.equal(loaded.models[5].id, 'tele-safety-answer')
-  assert.equal(loaded.models[5].source, 'account')
-  assert.equal(loaded.models[5].vision, false)
+  // tele-safety-answer 命中排除名单，不进清单；chat-lite/chat-nano 已在内置中
+  assert.deepEqual(loaded.excluded, ['tele-safety-answer'])
+  assert.equal(loaded.models.length, 5)
+  assert.ok(!loaded.models.some((m) => m.id === 'tele-safety-answer'))
 })
 
 test('loadAllModels: 账号配置 + 目录双源合并（内置在前，账号 → 目录追加）', () => {
@@ -146,11 +145,37 @@ test('loadAllModels: 账号配置 + 目录双源合并（内置在前，账号 �
   const loaded = loadAllModels({ configDir: cfg, dataDir: dir, scope: 'scope-a', builtin: MODELS })
   assert.equal(loaded.sources.account, 1)
   assert.equal(loaded.sources.catalog, 1)
-  assert.equal(loaded.models.length, 7) // 内置 5 + 账号 1 + 目录 1
+  assert.equal(loaded.models.length, 6) // 内置 5 + 目录 1（账号的 tele-safety-answer 被排除）
   const tail = loaded.models.slice(5).map((m) => m.id)
-  assert.deepEqual(tail, ['tele-safety-answer', 'xing4.1-preview'])
-  assert.equal(loaded.models[6].source, 'catalog')
-  assert.equal(loaded.models[6].creditMultiplier, '0.4')
+  assert.deepEqual(tail, ['xing4.1-preview'])
+  assert.equal(loaded.models[5].source, 'catalog')
+  assert.equal(loaded.models[5].creditMultiplier, '0.4')
+})
+
+test('排除名单：内部专用模型被过滤（支持 foo* 通配）', () => {
+  // 名单里放一个通配项单独验证通配分支（生产名单目前是精确 id）
+  const merged = mergeModels(MODELS, [
+    normalizeCatalogEntry({ id: 'tele-safety-answer', name: '安全回答' }),
+    normalizeCatalogEntry({ id: 'xing4.1-preview', name: 'Xing4.1 Preview' }),
+  ], [], ['tele-safety*'])
+  assert.ok(!merged.some((m) => m.id === 'tele-safety-answer'))
+  assert.ok(merged.some((m) => m.id === 'xing4.1-preview'))
+})
+
+test('loadAllModels: 返回被排除的模型清单（doctor 据此报告）', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'exc-data-'))
+  const cfg = fs.mkdtempSync(path.join(os.tmpdir(), 'exc-cfg-'))
+  fs.mkdirSync(path.join(cfg, 'users', 'scope-a'), { recursive: true })
+  fs.writeFileSync(
+    path.join(cfg, 'users', 'scope-a', 'TeleAgent.jsonc'),
+    JSON.stringify({ provider: { NewApi: { models: {
+      'tele-safety-answer': { id: 'tele-safety-answer', name: '安全回答' },
+      'xing4.1-preview': { id: 'xing4.1-preview', name: 'Xing4.1' },
+    } } } }),
+  )
+  const loaded = loadAllModels({ configDir: cfg, dataDir: dir, scope: 'scope-a', builtin: MODELS })
+  assert.deepEqual(loaded.excluded, ['tele-safety-answer'])
+  assert.ok(!loaded.models.some((m) => m.id === 'tele-safety-answer'))
 })
 
 test('mergeModels: 内置模型的 limits 优先取目录/账号真实值，vision 保持实测值', () => {
