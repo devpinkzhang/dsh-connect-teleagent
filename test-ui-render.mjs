@@ -820,6 +820,21 @@ console.log('─'.repeat(62))
       accountHtml.includes('>切换</button>'))
     ok('账号栏：删除按钮接上（二次确认）',
       accountHtml.includes('>删除</button>'))
+    ok('账号栏：切换二次确认态显示「确认切换」',
+      renderToStaticMarkup(React.createElement(SectionView, {
+        value: { providerDisabled: false, enabledModelIds: [], toolsAllowlist: [], autoClaimDaily: true },
+        models: baseModels,
+        busy: false, hint: null, toolsText: '', source: 'settings',
+        onChange: noop, onEditTools: noop, onSaveTools: noop, onResetTools: noop,
+        tab: 'account', onTab: noop,
+        accounts: [
+          { scope: 'acct-1', accountName: '账号A', isCurrent: true },
+          { scope: 'acct-2', accountName: '账号B', isCurrent: false },
+        ],
+        accountsCurrent: 'acct-1',
+        switchConfirming: 'acct-2',
+        onSwitchAccount: noop,
+      })).includes('>确认切换</button>'))
 
     // ---- 按钮字号统一 11px（表格/分栏旁不突兀）----
     ok('按钮字号 11px', viewHtml.includes('font-size:11px;'))
