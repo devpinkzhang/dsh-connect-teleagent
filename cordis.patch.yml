@@ -3,3 +3,9 @@
 - insert:
     - id: dsh-connect-teleagent
       name: dsh-connect-teleagent
+      config:
+        # 允许「测试模型」：卡片里对启用模型逐个发一次最小真实请求
+        # （max_tokens:1，单词 prompt，无工具），用于验证模型可用性。
+        # 用户显式点击才触发，无定时/无启动自动探测。
+        ui:
+          allowChatProbe: true
