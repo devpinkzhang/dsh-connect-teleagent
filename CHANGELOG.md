@@ -6,6 +6,13 @@
 
 ---
 
+## Unreleased — 0.19.4：macOS 桌面端检测增加 ~/Applications/ 备选路径
+
+用户装了 TeleAgent 但不在 `/Applications/` 时，`resolveDesktopApp` 只查
+硬编码路径返回 null → `checkDesktopApp` 报 `app_missing` → shim 包成
+503「未检测到 TeleAgent 桌面端」。增加 `~/Applications/TeleAgent.app`
+作为 macOS 第二个候选路径。
+
 ## Unreleased — 0.19.3：修复按钮字号不生效 / 表头对齐 / 测试按钮无反馈
 
 **按钮字号不生效的根因**：`font: 'inherit'`（CSS font 简写）会重置所有字体
