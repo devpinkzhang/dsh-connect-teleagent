@@ -6,6 +6,14 @@
 
 ---
 
+## Unreleased — 0.19.5：Windows 桌面端检测增加更多路径 + 注册表查找
+
+Windows 用户装在非标准位置时，5 个硬编码候选路径全部 miss →
+app_missing → 503「未检测到 TeleAgent 桌面端」。增加：
+- `USERPROFILE/AppData/Local/Programs/TeleAgent`
+- `APPDATA/TeleAgent`
+- 注册表 Uninstall 键查找（winget/choco 安装可能不在标准路径）
+
 ## Unreleased — 0.19.4：macOS 桌面端检测增加 ~/Applications/ 备选路径
 
 用户装了 TeleAgent 但不在 `/Applications/` 时，`resolveDesktopApp` 只查
