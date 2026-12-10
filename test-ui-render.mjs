@@ -800,7 +800,7 @@ console.log('─'.repeat(62))
       viewHtml.includes('✅'))
     ok('模型表格：勾选列（启用/不启用）', (viewHtml.match(/type="checkbox"/g) ?? []).length >= 3)
     ok('模型表格：行内单模型测试按钮', (viewHtml.match(/>测试</g) ?? []).length >= 3)
-    ok('模型表格：启用行高亮（品牌色淡底）', viewHtml.includes('color-mix'))
+    ok('模型表格：启用行高亮（浅灰底 #f7f8fa）', viewHtml.includes('#f7f8fa'))
 
     // ---- 账号栏：只读事实 + 本机账号切换（带积分）----
     const accountHtml = renderToStaticMarkup(React.createElement(SectionView, {
