@@ -6,6 +6,13 @@
 
 ---
 
+## Unreleased — 0.20.3：递归搜索增加直接匹配——修复检测不到 TeleAgent
+
+递归函数只匹配 `dir/entry/TeleAgent/TeleAgent.exe`（嵌套文件夹），
+但用户路径 `F:\欣网\25-浙江供应链\teleagent\TeleAgent.exe` 是 exe 直接在
+`teleagent` 文件夹里（无嵌套 `TeleAgent` 子文件夹），所以永远匹配不到。
+增加直接匹配 `dir/entry/TeleAgent.exe`。
+
 ## Unreleased — 0.20.2：设置页样式变量抽取 + 恢复 hint 反馈
 
 - 抽取复用样式变量（cellPad/thBase/groupTh/kvRow/cardHead/factCard），
