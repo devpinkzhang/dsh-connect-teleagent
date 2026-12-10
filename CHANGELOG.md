@@ -6,6 +6,11 @@
 
 ---
 
+## Unreleased — 0.19.6：Windows 桌面端检测增加盘根目录扫描
+
+用户 TeleAgent 装在 `D:\TeleAgent\TeleAgent.exe`——所有候选路径 + 注册表都没覆盖到。
+增加盘根目录扫描：C/D/E/F/G 盘根下 `TeleAgent/TeleAgent.exe`。
+
 ## Unreleased — 0.19.5：Windows 桌面端检测增加更多路径 + 注册表查找
 
 Windows 用户装在非标准位置时，5 个硬编码候选路径全部 miss →
