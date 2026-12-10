@@ -841,6 +841,8 @@ console.log('─'.repeat(62))
 
     // ---- 按钮字号统一 11px（表格/分栏旁不突兀）----
     ok('按钮字号 11px', viewHtml.includes('font-size:11px;'))
+    ok('按钮 fontFamily:inherit（font 简写不再覆盖 fontSize）',
+      viewHtml.includes('font-family:inherit') && !viewHtml.includes("font:'inherit'"))
 
     const emptyHtml = renderToStaticMarkup(React.createElement(SectionView, {
       value: undefined, models: undefined, busy: true, hint: '还在读', toolsText: undefined, source: 'status',
@@ -848,6 +850,18 @@ console.log('─'.repeat(62))
     }))
     ok('SettingsSectionView 空数据不崩',
       emptyHtml.length > 0 && !/\bundefined\b/.test(emptyHtml), `${emptyHtml.length} 字节`)
+
+    // ---- probingId 传递：测试按钮文字应变「测试中…」----
+    const probeHtml = renderToStaticMarkup(React.createElement(SectionView, {
+      value: { providerDisabled: false, enabledModelIds: ['chat-pro'], toolsAllowlist: [], autoClaimDaily: true },
+      models: baseModels,
+      busy: false, hint: null, toolsText: '', source: 'settings',
+      onChange: noop, onEditTools: noop, onSaveTools: noop, onResetTools: noop,
+      tab: 'models', onTab: noop,
+      probingId: 'chat-pro',
+      onProbe: noop,
+    }))
+    ok('probingId 传递：测试按钮显示「测试中…」', probeHtml.includes('测试中…'))
   })().finally(() => { console.info = realInfo })
 }
 
