@@ -6,6 +6,12 @@
 
 ---
 
+## Unreleased — 0.20.1：盘根目录递归搜索 TeleAgent.exe（覆盖深层路径）
+
+用户 TeleAgent 装在 `F:\欣网\25-浙江供应链\teleagent\TeleAgent.exe`——
+盘根扫描只查 `F:\TeleAgent\` 不够深。改为递归搜索（限制深度 4 层），
+覆盖任意层级的 `TeleAgent/TeleAgent.exe`。
+
 ## Unreleased — 0.20.0：设置页 UI 全面重写——规范色板/字号/间距
 
 按用户规范完全重写 SettingsSectionView：
