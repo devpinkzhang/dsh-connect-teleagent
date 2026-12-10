@@ -787,6 +787,9 @@ console.log('─'.repeat(62))
     ok('设置页分栏含「账号」', viewHtml.includes('>账号</button>'))
     ok('设置页分栏含「模型」', viewHtml.includes('>模型</button>'))
     ok('设置页分栏含「工具与福利」', viewHtml.includes('>工具与福利</button>'))
+    ok('设置页分栏：默认选中第一个「账号」',
+      viewHtml.includes('>账号</button><button') && viewHtml.includes('aria-selected="true"') &&
+      viewHtml.indexOf('>账号</button>') < viewHtml.indexOf('aria-selected="true"'))
     ok('设置页分栏：sticky 钉顶（trae .dsm-trae-section 同款）',
       viewHtml.includes('position:sticky'), '分栏条样式')
 
