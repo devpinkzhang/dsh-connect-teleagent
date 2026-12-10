@@ -6,6 +6,14 @@
 
 ---
 
+## Unreleased — 0.20.2：设置页样式变量抽取 + 恢复 hint 反馈
+
+- 抽取复用样式变量（cellPad/thBase/groupTh/kvRow/cardHead/factCard），
+  消除行内 style 堆砌（用户规范：禁止行内 style 大量堆砌）
+- 恢复丢失的 hint 反馈（Notice）——保存/切换/删除错误提示
+- 删除未使用的 modelMeta
+- 卡片标题统一走 cardHead（16px 标题 + 13px 小字）
+
 ## Unreleased — 0.20.1：盘根目录递归搜索 TeleAgent.exe（覆盖深层路径）
 
 用户 TeleAgent 装在 `F:\欣网\25-浙江供应链\teleagent\TeleAgent.exe`——
