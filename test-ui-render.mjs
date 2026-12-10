@@ -796,6 +796,8 @@ console.log('─'.repeat(62))
     // ---- 模型表格化：表头行 + 勾选列 + 行内单模型测试 ----
     ok('模型表格：表头行（启用/模型/倍率/上下文/图片/测试）',
       viewHtml.includes('<thead') && viewHtml.includes('倍率') && viewHtml.includes('上下文') && viewHtml.includes('图片') && viewHtml.includes('<th'))
+    ok('模型表格：图片列 ✅（不支持为空字符串非 null）',
+      viewHtml.includes('✅'))
     ok('模型表格：勾选列（启用/不启用）', (viewHtml.match(/type="checkbox"/g) ?? []).length >= 3)
     ok('模型表格：行内单模型测试按钮', (viewHtml.match(/>测试</g) ?? []).length >= 3)
     ok('模型表格：启用行高亮（品牌色淡底）', viewHtml.includes('color-mix'))
