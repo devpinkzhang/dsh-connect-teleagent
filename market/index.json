@@ -59,6 +59,18 @@
       },
       "versions": [
         {
+          "version": "0.20.2",
+          "publishTimestamp": 1796916000,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/devpinkzhang/dsh-connect-teleagent",
+            "commit": "ffa6ac06d52e0aaff900b7c457b09f6fd281f828"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.1 <0.3.0-0"
+          }
+        },
+        {
           "version": "0.20.1",
           "publishTimestamp": 1796912400,
           "source": {
