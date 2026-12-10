@@ -62,8 +62,8 @@
           "version": "0.19.3",
           "publishTimestamp": 1796839200,
           "source": {
-            "type": "tarball",
-            "url": "https://codeload.github.com/devpinkzhang/dsh-connect-teleagent/tar.gz/760fa5810aa0ea105355bf6451cf12b5c3e772c2",
+            "type": "git",
+            "url": "https://github.com/devpinkzhang/dsh-connect-teleagent",
             "commit": "760fa5810aa0ea105355bf6451cf12b5c3e772c2"
           },
           "engines": {
@@ -74,8 +74,8 @@
           "version": "0.19.2",
           "publishTimestamp": 1796835600,
           "source": {
-            "type": "tarball",
-            "url": "https://codeload.github.com/devpinkzhang/dsh-connect-teleagent/tar.gz/7d495c3d402c01ac2279c01e87f8894f3722b1ba",
+            "type": "git",
+            "url": "https://github.com/devpinkzhang/dsh-connect-teleagent",
             "commit": "7d495c3d402c01ac2279c01e87f8894f3722b1ba"
           },
           "engines": {
@@ -86,8 +86,8 @@
           "version": "0.19.1",
           "publishTimestamp": 1796832000,
           "source": {
-            "type": "tarball",
-            "url": "https://codeload.github.com/devpinkzhang/dsh-connect-teleagent/tar.gz/061668d4e31107fa1beb34e333efe8d2f0441d20",
+            "type": "git",
+            "url": "https://github.com/devpinkzhang/dsh-connect-teleagent",
             "commit": "061668d4e31107fa1beb34e333efe8d2f0441d20"
           },
           "engines": {
@@ -98,8 +98,8 @@
           "version": "0.19.0",
           "publishTimestamp": 1799721600,
           "source": {
-            "type": "tarball",
-            "url": "https://codeload.github.com/devpinkzhang/dsh-connect-teleagent/tar.gz/1284507941721ecfe5bed2a00b05d8fc8b6bce63",
+            "type": "git",
+            "url": "https://github.com/devpinkzhang/dsh-connect-teleagent",
             "commit": "1284507941721ecfe5bed2a00b05d8fc8b6bce63"
           },
           "engines": {
@@ -110,8 +110,8 @@
           "version": "0.18.0",
           "publishTimestamp": 1799635200,
           "source": {
-            "type": "tarball",
-            "url": "https://codeload.github.com/devpinkzhang/dsh-connect-teleagent/tar.gz/3dc5ff38e03e27b1e6c00dd3a499ddf6d3f3d1f9",
+            "type": "git",
+            "url": "https://github.com/devpinkzhang/dsh-connect-teleagent",
             "commit": "3dc5ff38e03e27b1e6c00dd3a499ddf6d3f3d1f9"
           },
           "engines": {
@@ -122,8 +122,8 @@
           "version": "0.17.0",
           "publishTimestamp": 1799548800,
           "source": {
-            "type": "tarball",
-            "url": "https://codeload.github.com/devpinkzhang/dsh-connect-teleagent/tar.gz/206be73dba5d20fc9fb36adab5576b89a89f9af8",
+            "type": "git",
+            "url": "https://github.com/devpinkzhang/dsh-connect-teleagent",
             "commit": "206be73dba5d20fc9fb36adab5576b89a89f9af8"
           },
           "engines": {
@@ -134,8 +134,8 @@
           "version": "0.16.0",
           "publishTimestamp": 1799462400,
           "source": {
-            "type": "tarball",
-            "url": "https://codeload.github.com/devpinkzhang/dsh-connect-teleagent/tar.gz/86cdef0a486439985f3236261aef94be9a590de4",
+            "type": "git",
+            "url": "https://github.com/devpinkzhang/dsh-connect-teleagent",
             "commit": "86cdef0a486439985f3236261aef94be9a590de4"
           },
           "engines": {
@@ -146,8 +146,8 @@
           "version": "0.15.0",
           "publishTimestamp": 1799452800,
           "source": {
-            "type": "tarball",
-            "url": "https://codeload.github.com/devpinkzhang/dsh-connect-teleagent/tar.gz/6514111a486439985f3236261aef94be9a590de4",
+            "type": "git",
+            "url": "https://github.com/devpinkzhang/dsh-connect-teleagent",
             "commit": "6514111a486439985f3236261aef94be9a590de4"
           },
           "engines": {
@@ -158,8 +158,8 @@
           "version": "0.14.1",
           "publishTimestamp": 1794379600,
           "source": {
-            "type": "tarball",
-            "url": "https://codeload.github.com/devpinkzhang/dsh-connect-teleagent/tar.gz/fda69275629af72ce7509f87e672932b58e2c8a5",
+            "type": "git",
+            "url": "https://github.com/devpinkzhang/dsh-connect-teleagent",
             "commit": "fda69275629af72ce7509f87e672932b58e2c8a5"
           },
           "engines": {
