@@ -6,6 +6,14 @@
 
 ---
 
+## Unreleased — 0.20.4：app 检测失败时软降级——直接找凭据目录（trae 同款思路）
+
+app 检测失败时不再直接返回 `app_missing`，而是继续找凭据目录。
+凭据目录路径由 Electron 框架决定（`~/.local/share/TeleAgent`
+或 `%USERPROFILE%/.local/share/TeleAgent`），不随 app 安装位置变化——
+trae 同款思路。app 检测失败 + 数据目录存在时跳过版本检查继续找凭据；
+凭据找到了就用，找不到才报 `app_missing`。
+
 ## Unreleased — 0.20.3：递归搜索增加直接匹配——修复检测不到 TeleAgent
 
 递归函数只匹配 `dir/entry/TeleAgent/TeleAgent.exe`（嵌套文件夹），
