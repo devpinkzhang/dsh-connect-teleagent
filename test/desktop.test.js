@@ -8,29 +8,20 @@ import { diagnoseCredential } from '../lib/credential.js'
 import { appPaths } from '../lib/models.js'
 import { resolveKernelBinary } from '../lib/kernel.js'
 
-test('desktop version check distinguishes missing, unreadable and outdated releases', (t) => {
+test('desktop app check: credential directory exists → ok (version best-effort)', (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'te-desktop-'))
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
-  const appPath = path.join(dir, 'TeleAgent.exe')
-  const check = (version) => desktop.checkDesktopApp({ appPath, readVersion: () => version })
+  const appPath = path.join(dir, 'TeleAgent')
 
-  assert.equal(check('3.0.0').state, 'app_missing')
-  fs.writeFileSync(appPath, '')
-  for (const [version, expected] of [
-    ['invalid', 'app_version_unknown'],
-    ['2.7.0', 'app_version_unsupported'],
-    ['2.7.1-rc.1', 'app_version_unsupported'],
-    ['2.7.1', 'ok'],
-    ['2.7.1.0', 'ok'],
-    ['2.10.0', 'ok'],
-    ['3.0.0', 'ok'],
-  ]) {
-    assert.equal(check(version).state, expected, version)
-  }
-  assert.equal(check('2.7.1.0').version, '2.7.1')
-  const outdated = check('2.7.0')
-  assert.equal(diagnoseCredential(dir, outdated).state, 'app_version_unsupported')
-  assert.match(outdated.remedy, /2\.7\.1/)
+  // 凭据目录存在 → ok=true（版本号 best-effort，不阻塞）
+  fs.mkdirSync(appPath, { recursive: true })
+  const check = desktop.checkDesktopApp({ appPath })
+  assert.equal(check.ok, true)
+  assert.equal(check.state, 'ok')
+
+  // 凭据目录不存在 → app_missing
+  const missing = desktop.checkDesktopApp({ appPath: path.join(dir, 'nonexistent') })
+  assert.equal(missing.state, 'app_missing')
 })
 
 test('Windows uses TeleAgent data overrides and the .exe kernel', () => {
@@ -42,10 +33,10 @@ test('Windows uses TeleAgent data overrides and the .exe kernel', () => {
   assert.equal(resolveKernelBinary(home, { platform: 'win32', env }), 'D:\\TeleAgent\\data\\runtimes\\super-agent-code\\bin\\TeleAgent.exe')
 })
 
-test('Windows discovery checks an actual desktop executable in the NSIS per-user directory', () => {
-  const env = { LOCALAPPDATA: 'C:\\Users\\Test User\\AppData\\Local' }
-  const installed = env.LOCALAPPDATA + '\\Programs\\TeleAgent\\TeleAgent.exe'
-  assert.equal(desktop.resolveDesktopApp({ platform: 'win32', env, exists: (file) => file === installed }), installed)
+test('Windows discovery checks credential data directory (not exe path)', () => {
+  const env = { USERPROFILE: 'C:\\Users\\Test User' }
+  const dataDir = 'C:\\Users\\Test User\\.local\\share\\TeleAgent'
+  assert.equal(desktop.resolveDesktopApp({ platform: 'win32', env, exists: (dir) => dir === dataDir }), dataDir)
 })
 
 test('Windows uses native DPAPI to read TeleAgent credentials and encrypted portal cookies', {

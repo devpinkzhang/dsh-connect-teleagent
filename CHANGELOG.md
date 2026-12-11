@@ -6,6 +6,14 @@
 
 ---
 
+## Unreleased — 0.21.0：不找可执行文件——直接找凭据目录（trae 同款）
+
+`resolveDesktopApp` 不再搜索 `TeleAgent.exe`（递归扫盘/注册表），
+直接检查凭据数据目录是否存在——路径由 Electron/XDG 框架决定，
+不随 app 安装位置变化（trae 同款思路）。
+`checkDesktopApp` 凭据目录存在即 `ok=true`，版本号 best-effort（不阻塞）。
+删除递归搜索/注册表查找/readDesktopVersion 等全部死代码。
+
 ## Unreleased — 0.20.4：app 检测失败时软降级——直接找凭据目录（trae 同款思路）
 
 app 检测失败时不再直接返回 `app_missing`，而是继续找凭据目录。
