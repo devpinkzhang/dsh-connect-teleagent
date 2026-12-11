@@ -6,6 +6,14 @@
 
 ---
 
+## Unreleased — 0.21.4：版本号从 runtimes/.version.json 读取——Windows 也能读到
+
+Windows 用户 exe 在 F 盘深层路径，`resolveAppExe` 找不到；
+内核二进制是 Go 二进制，PowerShell FileVersionInfo 也读不到元数据。
+修复：`readKernelVersion` 优先读 `runtimes/.version.json`（JSON 文件，
+跨平台可靠——TeleAgent 下载内核时写，`superAgentCode` 含版本号 `v3.2.0-...`）。
+另修 PowerShell 单引号字符串反斜杠转义 bug（之前 `\\\\` 破坏路径）。
+
 ## Unreleased — 0.21.3：readAppVersion plist 路径修正——版本号终于读到
 
 `path.dirname(path.dirname(appExe))` 已是 `.../TeleAgent.app/Contents`，
