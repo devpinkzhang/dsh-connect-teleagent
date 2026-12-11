@@ -6,6 +6,13 @@
 
 ---
 
+## Unreleased — 0.21.3：readAppVersion plist 路径修正——版本号终于读到
+
+`path.dirname(path.dirname(appExe))` 已是 `.../TeleAgent.app/Contents`，
+之前又 `join('Contents','Info.plist')` 多了一层 `Contents`，
+plist 路径变成 `.../Contents/Contents/Info.plist`（不存在）→ 版本号永远读不到。
+修正为 `join('Info.plist')`。实测本机读到 3.2.0。
+
 ## Unreleased — 0.21.2：版本号从桌面端 exe 读取——修复签名空版本被拒
 
 内核二进制是 Go 二进制，没有版本元数据（`mdls` 返回空）。
