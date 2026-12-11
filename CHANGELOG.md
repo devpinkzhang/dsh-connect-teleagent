@@ -6,6 +6,14 @@
 
 ---
 
+## Unreleased — 0.21.1：版本号从内核二进制读取——恢复版本检查
+
+0.21.0 删了版本检查导致用户 TeleAgent 版本过低时服务端拒绝但插件不提示。
+恢复：从内核二进制（`resolveKernelBinary` 路径）读版本号，best-effort。
+版本读不到 → ok=true（不阻塞）；读到了且过低 → ok=false + 升级提示。
+另：`lifecycle.js` 的 `resolveDesktopApp`→`resolveAppExe`（exe 路径
+与凭据目录分开——`checkDesktopApp` 用目录，`lifecycle` 用 exe）。
+
 ## Unreleased — 0.21.0：不找可执行文件——直接找凭据目录（trae 同款）
 
 `resolveDesktopApp` 不再搜索 `TeleAgent.exe`（递归扫盘/注册表），
