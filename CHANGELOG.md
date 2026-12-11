@@ -6,6 +6,13 @@
 
 ---
 
+## Unreleased — 0.21.2：版本号从桌面端 exe 读取——修复签名空版本被拒
+
+内核二进制是 Go 二进制，没有版本元数据（`mdls` 返回空）。
+`appVersion` 为 null → 签名空字符串 → 服务端判「版本过低」拒绝请求。
+修复：`readKernelVersion` 先试桌面端 exe（有版本元数据），
+回退内核二进制。macOS 从 `Info.plist` 读，Windows 从 exe 元数据读。
+
 ## Unreleased — 0.21.1：版本号从内核二进制读取——恢复版本检查
 
 0.21.0 删了版本检查导致用户 TeleAgent 版本过低时服务端拒绝但插件不提示。
