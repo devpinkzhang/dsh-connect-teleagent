@@ -6,6 +6,13 @@
 
 ---
 
+## Unreleased — 0.22.0：放宽 engines.dsh / peerDependencies——兼容 DSH 0.3.0-rc.1
+
+DSH 升级到 0.3.0-rc.1 后，插件声明的 `engines.dsh >=0.2.1-rc.1 <0.3.0-0` 排除了
+当前版本，导致插件被拒绝加载。放宽到 `<0.4.0-0`（接受 0.3.x）。
+同步更新所有 peerDependencies（dsh-llm / dsh-llm-pi-ai / dsh-settings / dsh-host-webserver）
+和 market 索引里全部版本的 engines 约束。
+
 ## Unreleased — 0.21.4：版本号从 runtimes/.version.json 读取——Windows 也能读到
 
 Windows 用户 exe 在 F 盘深层路径，`resolveAppExe` 找不到；
